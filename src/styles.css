@@ -6,7 +6,7 @@
 @layer base{
 :root{--fundo:#10231b;--superficie:#183327;--texto:#f4efe0;--muted:#cfe0cf;--destaque:#e6b84c;--destaque-texto:#10231b;--borda:#2f5240;--alerta:#ffbe78;--display:Georgia, 'Times New Roman', serif;--raio:14px;--espaco:1rem}
 *{box-sizing:border-box}
-body{margin:0;background:var(--fundo);color:var(--texto);font-family:'Liberation Sans',Arial,sans-serif;line-height:1.55}
+body{margin:0;background:var(--fundo);color:var(--texto);font-family:'Liberation Sans',Arial,sans-serif;line-height:1.55;overflow-x:clip}
 a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 h1{font-family:var(--display);font-size:clamp(1.7rem,4.5vw,2.9rem);line-height:1.12;margin:.4rem 0}
 h2{font-size:1.45rem;margin:.2rem 0 .8rem}h3{font-size:1.15rem;margin:1.2rem 0 .5rem}h4{margin:1rem 0 .4rem}
@@ -75,7 +75,7 @@ button,.rotulo-importar{font:inherit;font-weight:700;border-radius:999px;padding
 .mapa-bi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}
 .regiao-bi{border:1px solid var(--borda);border-radius:12px;padding:.9rem;display:grid;gap:.3rem}
 .regiao-bi.destaque{border:3px solid var(--destaque)}
-.tabela-bi{width:100%;border-collapse:collapse;margin:.8rem 0}
+.tabela-bi{width:100%;border-collapse:collapse;margin:.8rem 0;display:block;overflow-x:auto}
 .tabela-bi th,.tabela-bi td{border:1px solid var(--borda);padding:.5rem;text-align:left}
 .ordenar{border:0;background:transparent;color:var(--texto);padding:0;text-decoration:underline}
 .payload{background:var(--fundo);border:1px solid var(--borda);border-radius:10px;padding:.9rem}
