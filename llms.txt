@@ -1,0 +1,16 @@
+# LCI Que Paga Dados
+
+> Dashboard de análise de LCI e LCA com IR de 5% para emissão de 2027 em diante (Lei 15.588/2026): líquido, série mensal, comparativo com CDB e poupança, ranking, cenários e tabela exportável.
+
+## Documentação
+
+- [README.md](https://github.com/ManoelVictorD/lci-que-paga-dados/blob/main/README.md): visão geral, uso e verificação
+- [docs/PRODUTO.md](https://github.com/ManoelVictorD/lci-que-paga-dados/blob/main/docs/PRODUTO.md): dor, recorte e decisão
+- [docs/MATRIZ-TESTES.md](https://github.com/ManoelVictorD/lci-que-paga-dados/blob/main/docs/MATRIZ-TESTES.md): matriz de testes por camada
+- [docs/DESIGN.md](https://github.com/ManoelVictorD/lci-que-paga-dados/blob/main/docs/DESIGN.md): identidade e design
+- [THREAT-MODEL.md](https://github.com/ManoelVictorD/lci-que-paga-dados/blob/main/THREAT-MODEL.md): modelo de ameaças
+- [SECURITY.md](https://github.com/ManoelVictorD/lci-que-paga-dados/blob/main/SECURITY.md): política de segurança
+
+## Código
+
+- [Repositório](https://github.com/ManoelVictorD/lci-que-paga-dados): código, testes e workflows do CI

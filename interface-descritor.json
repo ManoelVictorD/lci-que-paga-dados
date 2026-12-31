@@ -1,0 +1,30 @@
+{
+  "nome": "lci-que-paga-dados",
+  "tipo_interface": "Análise de Dados",
+  "secoes": [
+    "topo-bi",
+    "filtros",
+    "abas-bi",
+    "ranking",
+    "tabela",
+    "metodologia"
+  ],
+  "header_nav": "topo-fixo",
+  "cards": {
+    "geometria": "kpi-financeiro",
+    "raio": "6px",
+    "sombra": "suave",
+    "colunas": 4
+  },
+  "tipografia": {
+    "display": "Georgia, 'Times New Roman', serif",
+    "corpo": "Liberation Sans",
+    "escala": "1.2"
+  },
+  "espacamento": {
+    "ritmo": "16px",
+    "container": "980px"
+  },
+  "grafico": "serie-saldo",
+  "rolagem": "abas-internas"
+}

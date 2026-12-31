@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LCI Que Paga Dados - Dashboard do líquido: LCI e LCA novas pagam 5% de IR em 2027</title>
+<meta name="description" content="Dashboard de análise de LCI e LCA com IR de 5% para emissão de 2027 em diante (Lei 15.588/2026): líquido, série mensal, comparativo com CDB e poupança, ranking, cenários e tabela exportável.">
+<meta name="theme-color" content="#10231b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<script src="./observabilidade-ui.js"></script>
+<link rel="preload" href="./src/fonts/liberation-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./src/fonts/liberation-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./src/styles.css">
+<link rel="stylesheet" href="./elevacao-a11y.css">
+<meta property="og:title" content="LCI Que Paga Dados">
+<meta property="og:description" content="Dashboard de análise de LCI e LCA com IR de 5% para emissão de 2027 em diante (Lei 15.588/2026): líquido, série mensal, comparativo com CDB e poupança, ranking, cenários e tabela exportável.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "LCI Que Paga Dados", "url": "https://manoelvictord.github.io/lci-que-paga-dados/", "description": "Dashboard de análise de LCI e LCA com IR de 5% para emissão de 2027 em diante (Lei 15.588/2026): líquido, série mensal, comparativo com CDB e poupança, ranking, cenários e tabela exportável.", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+<body class="layout-bi-topo">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-grade">
+    <div class="marca" role="img" aria-label="LCI Que Paga Dados: Dashboard do líquido: LCI e LCA novas pagam 5% de IR em 2027">
+      <p class="marca-nome" aria-hidden="true">LCI Que Paga Dados</p>
+      <p class="marca-tipo" aria-hidden="true">Análise de Dados · lote de 31/12/2026</p>
+    </div>
+    <div class="topo-texto">
+      <p class="kicker">Lei 15.588/2026 · Selic de 13,75% ao ano em dezembro de 2026</p>
+      <h1>Dashboard do líquido: LCI e LCA novas pagam 5% de IR em 2027</h1>
+      <p class="sub">LCI e LCA emitidas a partir de <strong>01/01/2027</strong> pagam <strong>5% de IR</strong> sobre o rendimento e as antigas seguem isentas até o vencimento. Investidor que compara taxa bruta sem o imposto novo compara errado. Aqui tudo é líquido, com série, ranking e tabela exportável.</p>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#conferir">Conferir agora</a>
+        <a href="#salvos">Salvos neste aparelho</a>
+        <a href="#fontes">Fontes e datas</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<main id="conteudo" class="coluna">
+  <section id="conferir" class="painel" aria-labelledby="titulo-conferir">
+    <h2 id="titulo-conferir">Conferir com os seus dados</h2>
+    <p class="ajuda">Tudo roda neste aparelho. Nada é enviado, nenhuma conta é pedida e nenhuma senha, CPF ou cartão entra aqui.</p>
+    <form id="form-conferencia" novalidate>
+        <div class="campo"><label for="campo-valor">Valor aplicado em reais</label><input id="campo-valor" name="valor" type="number" step="0.01" inputmode="decimal"></div>
+        <div class="campo"><label for="campo-taxaCdi">Taxa da letra em percentual do CDI</label><input id="campo-taxaCdi" name="taxaCdi" type="number" step="0.1" inputmode="decimal"></div>
+        <div class="campo"><label for="campo-prazoMeses">Prazo em meses</label><input id="campo-prazoMeses" name="prazoMeses" type="number" step="any" inputmode="decimal"></div>
+        <div class="campo"><label for="campo-emissao">Emissão e integralização</label><select id="campo-emissao" name="emissao"><option value="ate-2026">Até 31/12/2026, isenta</option><option value="de-2027">De 01/01/2027 em diante, IR de 5%</option></select></div>
+        <div class="campo"><label for="campo-cdiAno">CDI anual de referência em percentual</label><input id="campo-cdiAno" name="cdiAno" type="number" step="0.01" inputmode="decimal" aria-describedby="ajuda-cdiAno"><p class="ajuda" id="ajuda-cdiAno">Referência de dezembro de 2026: 13,65% ao ano, com Selic de 13,75%.</p></div>
+      <div class="acoes-form">
+        <button type="submit" class="botao-principal">Conferir</button>
+        <button type="button" id="botao-exemplo" class="botao-secundario">Ver exemplo</button>
+      </div>
+    </form>
+    <div id="resultado" aria-live="polite"></div>
+  </section>
+  <section id="salvos" class="painel" aria-labelledby="titulo-salvos">
+    <h2 id="titulo-salvos">Salvos neste aparelho</h2>
+    <p id="erro-salvos" class="erro" role="alert" hidden></p>
+    <div id="lista-salvos"></div>
+    <div class="acoes-form">
+      <button type="button" id="exportar" class="botao-secundario">Exportar salvos em JSON</button>
+      <label class="botao-secundario rotulo-importar" for="importar">Importar salvos</label>
+      <input id="importar" type="file" accept="application/json" class="oculto">
+    </div>
+  </section>
+  <section id="fontes" class="painel" aria-labelledby="titulo-fontes">
+    <h2 id="titulo-fontes">Fontes, datas e limites</h2>
+    <ul class="fontes">
+        <li><strong>lei</strong>: Lei 15.588/2026, arts. 36, 38 e 40, publicada em 16/12/2026: IR de 5% na fonte sobre rendimento de LCI, LCA, CRI, CRA e LIG de pessoa física a partir de 01/01/2027; título emitido e integralizado até 31/12/2026 segue isento até o vencimento, inclusive em mercado secundário (fonte de 16/12/2026).</li>
+        <li><strong>selic</strong>: Copom de dezembro de 2026 via fontes financeiras de 19 a 28/12/2026: Selic mantida em 13,75% ao ano e Selic diária anualizada de referência do CDI em 13,65% ao ano (fonte de 19/12/2026).</li>
+        <li><strong>comparativo</strong>: Regras de IR de renda fixa para pessoa física e referência de poupança de 0,67% ao mês em 28/12/2026, conforme fontes financeiras de dezembro de 2026; CDB com alíquota regressiva de 22,5% a 15% conforme o prazo (fonte de 28/12/2026).</li>
+        <li><strong>risco</strong>: LCI e LCA com cobertura do FGC até o limite por CPF e instituição e carência comum do produto, conforme fontes financeiras de dezembro de 2026 (fonte de 23/12/2026).</li>
+    </ul>
+    <p>Dados conferidos em 31/12/2026 e válidos até 31/03/2027. Depois dessa data o teste de frescor do repositório falha de propósito até as fontes serem reconferidas. Ferramenta educativa e local, sem vínculo com órgão público, banco, loja ou plataforma citada.</p>
+  </section>
+</main>
+<footer class="rodape">
+  <p>LCI Que Paga Dados · código aberto em <a href="https://github.com/ManoelVictorD/lci-que-paga-dados">github.com/ManoelVictorD/lci-que-paga-dados</a> · grátis, offline e sem cadastro.</p>
+</footer>
+<p id="toast" class="toast" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
