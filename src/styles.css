@@ -92,7 +92,7 @@ button,.rotulo-importar{font:inherit;font-weight:700;border-radius:999px;padding
   body { background: Canvas; color: CanvasText; }
   a { color: LinkText; text-decoration: underline; }
   button, .aba { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; box-shadow: none; }
-  .aba.ativa { border: 3px solid Highlight; font-weight: 700; }
+  .aba.ativa { border: 3px solid Highlight; text-decoration: underline; }
   button:disabled { color: GrayText; border-color: GrayText; }
   input, select, textarea { background: Field; color: FieldText; border: 1px solid ButtonText; }
   :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
@@ -101,6 +101,6 @@ button,.rotulo-importar{font:inherit;font-weight:700;border-radius:999px;padding
   .barra-trilha { border: 1px solid CanvasText; }
   .barra-preenchimento { background: Highlight; forced-color-adjust: none; }
   .estado-vazio, .estado-erro, .estado-carregando { border: 2px dashed CanvasText; }
-  .estado-erro { border-style: solid; font-weight: 700; }
+  .estado-erro { border-style: solid; }
   ::selection { background: Highlight; color: HighlightText; }
 }
