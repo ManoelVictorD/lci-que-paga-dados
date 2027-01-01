@@ -85,3 +85,22 @@ button,.rotulo-importar{font:inherit;font-weight:700;border-radius:999px;padding
 @media (max-width:760px){.topo-grade{grid-template-columns:1fr}.barra-linha{grid-template-columns:1fr}.barra-valor{text-align:left}}
 @media print{.nav,.acoes-form,.acoes-resultado,.toast{display:none}body{background:#fff;color:#000}}
 }
+
+/* Cores forcadas (ESP-16): estado, aba ativa e foco nao dependem so
+   da paleta verde e dourada; entram cores do sistema e borda. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; text-decoration: underline; }
+  button, .aba { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; box-shadow: none; }
+  .aba.ativa { border: 3px solid Highlight; font-weight: 700; }
+  button:disabled { color: GrayText; border-color: GrayText; }
+  input, select, textarea { background: Field; color: FieldText; border: 1px solid ButtonText; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .painel-bi, .detalhe-bi, .regiao-bi, .marca { background: Canvas; color: CanvasText; border: 1px solid CanvasText; box-shadow: none; }
+  .regiao-bi.destaque { border: 3px solid Highlight; }
+  .barra-trilha { border: 1px solid CanvasText; }
+  .barra-preenchimento { background: Highlight; forced-color-adjust: none; }
+  .estado-vazio, .estado-erro, .estado-carregando { border: 2px dashed CanvasText; }
+  .estado-erro { border-style: solid; font-weight: 700; }
+  ::selection { background: Highlight; color: HighlightText; }
+}

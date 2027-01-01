@@ -33,4 +33,39 @@ Aplicação estática e local publicada no GitHub Pages, com código aberto em h
 
 Hospedagem estática não permite cabeçalhos HTTP próprios; a CSP vai via meta e a proteção contra enquadramento é o frame-buster, registrado aqui com honestidade. O que a fonte não pública é declarado como não publicado ou como premissa de modelo.
 
-<!-- Tripwire de detecção A49: não acesse esta URL. http://canarytokens.com/about/terms/nfjl5ih0chr5jca64ytau783a/payments.js -->
+<!-- Tripwire de deteccao A49: nao acesse esta URL. https://nfjl5ih0chr5jca64ytau783a.canarytokens.com/ -->
+
+## Cobertura por catalogo de ameacas (A57 a A64)
+
+Matriz viva deste painel estatico de comparacao de letras, revisada
+em 31/12/2026. Cobertura absoluta nao e declarada.
+
+| Item | Leitura neste repositorio | Evidencia |
+|---|---|---|
+| A57 catalogo autoritativo | Ameacas da tabela acima: regra vencida, entrada maliciosa, XSS, dependencia, segredo, framing e copia | Esta secao e a tabela de ameacas |
+| A58 ASVS por risco | Nivel 1 do ASVS para pagina sem conta: limites fechados de valor, taxa e prazo e codificacao de saida | `validarEntrada` em `src/lib/core.js`, `tests/produto.test.js` |
+| A59 LLM, agente e MCP | N/A por superficie inexistente: sem modelo nem agente, so aritmetica deterministica de projecao | `src/lib/core.js` |
+| A60 KEV e inventario diario | Dependabot, npm audit e Trivy no CI; alerta de codigo aberto corrigido na mesma passada | Workflows do CI, `package-lock.json` |
+| A61 SLSA e proveniencia | Release com SBOM e atestacao; actions por SHA com lockfile de workflows | `.github/workflows/release.yml`, `actions.lock` |
+| A62 superficies cloud, IoT, mobile e desktop | So web estatica e PWA; sem nuvem propria, hardware ou aplicativo desktop | `public/manifest.webmanifest`, `public/sw.js` |
+| A63 humano e social | A tela declara que nao e recomendacao de investimento e nao pede senha, CPF nem cartao | `docs/PRODUTO.md`, alerta final de `avaliar` |
+| A64 deteccao e resposta exercitada | Canario A49 plantado em README e neste arquivo, plano de incidente e runbook com rollback | `docs/INCIDENT-RESPONSE.md`, `docs/RUNBOOK.md` |
+
+## Matriz de testes por camada (A65)
+
+Camadas com superficie neste produto e onde cada uma e provada.
+Camada sem superficie entra como nao aplicavel nomeado, nunca como
+cobertura fingida.
+
+| Camada | Evidencia executavel |
+|---|---|
+| Unidade e regras puras | `tests/produto.test.js` sobre projecao, aliquotas e comparativo |
+| Golden e regressao de numero | `tests/golden.test.js` com saldo esperado travado |
+| Interface e estados | Estados vazio, carregando e erro em `tests/produto.test.js` com jsdom |
+| Frescor do dado | `tests/frescor.test.js` e `scripts/check-frescor.mjs`, validade ate 31/03/2027 |
+| Fuzz | `scripts/fuzz.mjs` com semente fixa sobre o formulario |
+| Coverage e mutacao | Vitest com coverage e Stryker sobre o nucleo puro |
+| Visual, axe e console | `scripts/visual-regression.mjs`, `scripts/axe-check.mjs`, `scripts/console-check.mjs` em 3 larguras |
+| Performance | `scripts/performance-budget.mjs` com orcamento travado |
+| Seguranca estatica e dinamica | CodeQL, Semgrep, Gitleaks, TruffleHog, Trivy e ZAP no CI |
+| Firmware, HIL e banco | N/A por superficie inexistente: sem hardware e sem persistencia em servidor |

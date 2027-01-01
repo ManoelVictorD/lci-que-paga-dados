@@ -23,3 +23,17 @@ Os gates do repositório cobrem lint, design, código morto, links, tipos, teste
 ## Limite honesto
 
 Este documento descreve o recorte entregue e não promete o que a ferramenta não faz. Quando uma superfície não existe neste tipo de produto, ela é declarada como não aplicável pela ausência da superfície, nunca por improbabilidade.
+
+## Vereditos por auditor (correcao da auditoria de 31/12/2026)
+
+Conferencia local desta passada, suite executada antes do registro.
+
+| Auditor | Veredito | Evidencia |
+|---|---|---|
+| AUD-01 design e personalidade | PASSA | identidade verde de letra de cambio com dourado, tokens em `src/styles.css` e layout de dashboard com abas, diferenciacao em `docs/DESIGN.md` |
+| AUD-02 layout visual | PASSA | screenshot desktop, tablet e celular em `scripts/visual-regression.mjs`, rubrica de overflow zero nas 3 larguras |
+| AUD-03 UX e navegacao | PASSA | percurso exercido do formulario ao ranking e a tabela exportavel, estados vazio, carregando e erro testados, foco visivel |
+| AUD-04 acessibilidade e performance | PASSA | axe sem critica ou seria em `scripts/axe-check.mjs`, cores forcadas em `src/styles.css` e budget em `scripts/performance-budget.mjs` |
+| AUD-05 front-end e codigo | PASSA | console silencioso em `scripts/console-check.mjs`, sem innerHTML dinamico, lint e typecheck no CI |
+| AUD-08 arsenal aplicado | PASSA | cadeia referencia, decisao e evidencia em `docs/ESPECIALISTAS.md`, comparativo na mesma base aplicado em `src/ui.js` |
+| AUD-09 revisao cetica | PASSA | refutacao tentada sobre a aliquota: letra ate 2026 isenta e de 2027 com 5% provadas em `tests/produto.test.js`, golden travando o saldo em `tests/golden.test.js` |

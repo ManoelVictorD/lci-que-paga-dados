@@ -39,3 +39,32 @@ Os gates do repositório cobrem lint, design, código morto, links, tipos, teste
 ## Limite honesto
 
 Este documento descreve o recorte entregue e não promete o que a ferramenta não faz. Quando uma superfície não existe neste tipo de produto, ela é declarada como não aplicável pela ausência da superfície, nunca por improbabilidade.
+
+## Vereditos por disciplina (correcao da auditoria de 31/12/2026)
+
+Referencia, decisao e evidencia por disciplina. N/A somente por
+superficie inexistente.
+
+| Codigo | Disciplina | Veredito | Evidencia |
+|---|---|---|---|
+| ESP-01 | Produto e requisitos | PASSA | dor da virada do IR e aceite em `docs/PRODUTO.md`, Lei 15.588/2026 como fato ancora |
+| ESP-02 | Arquitetura de software | PASSA | nucleo puro de projecao em `src/lib/core.js`, premissas isoladas em `src/lib/dados.js` |
+| ESP-03 | UX, UI e design system | PASSA | dashboard com abas, ranking e drill-down por mes em `src/ui.js`, estados completos |
+| ESP-04 | Front-end | PASSA | DOM so com createElement e textContent, CSP via meta, console silencioso |
+| ESP-05 | Back-end e API | N/A | superficie inexistente: pagina estatica sem servidor nem API propria |
+| ESP-06 | Dados e BI | PASSA | serie mensal, comparativo de 6 produtos, ranking e tabela exportavel com fonte e data |
+| ESP-07 | Mobile e PWA | PASSA | manifesto e service worker em `public/`, tabela com rolagem propria no celular |
+| ESP-08 | Desktop | N/A | superficie inexistente: sem aplicativo desktop empacotado |
+| ESP-09 | IoT e embarcados | N/A | superficie inexistente: sem firmware nem hardware |
+| ESP-10 | Cloud, DevOps e SRE | PASSA | Pages pelo CI, actions por SHA, frescor diario e rollback em `docs/RUNBOOK.md` |
+| ESP-11 | Seguranca ofensiva | PASSA | entrada hostil e importacao limitada a 200 mil caracteres, fuzz em `scripts/fuzz.mjs` |
+| ESP-12 | Seguranca defensiva e AppSec | PASSA | CodeQL, Semgrep, Gitleaks, TruffleHog, Trivy e ZAP no CI |
+| ESP-13 | Privacidade e LGPD | PASSA | nenhum dado financeiro sai do aparelho, registros so no armazenamento local |
+| ESP-14 | QA e testes | PASSA | unidade, golden, frescor, fuzz, mutacao e visual executaveis em `tests/` e `scripts/` |
+| ESP-15 | Performance | PASSA | budget em `scripts/performance-budget.mjs` reprovando estouro |
+| ESP-16 | Acessibilidade | PASSA | axe em 3 larguras, foco visivel e bloco de cores forcadas em `src/styles.css` |
+| ESP-17 | Codigo limpo e higiene | PASSA | lint real, format check, knip e typecheck nos scripts do `package.json` |
+| ESP-18 | Documentacao e DX | PASSA | README, THREAT-MODEL com catalogo A57 a A64 e matriz A65, limites honestos |
+| ESP-19 | Release e supply chain | PASSA | SBOM e atestacao no workflow de release, Dependabot com cooldown |
+| ESP-20 | Observabilidade e incidente | PASSA | runbook especifico, plano de incidente e canario A49 plantado em https |
+| ESP-21 | Dados, ML e IA Aplicada | PASSA | governanca da premissa com fonte, data e validade; sem modelo treinado, conta deterministica |
